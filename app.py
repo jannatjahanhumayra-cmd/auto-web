@@ -11,7 +11,7 @@ app.secret_key = os.environ.get("SECRET_KEY", "change-this-secret-before-deploy"
 init_db()
 manager = BrowserManager()
 
-ADMIN_USER = os.environ.get("ADMIN_USER", "admin")
+ADMIN_USER = os.environ.get("ADMIN_USERNAME", os.environ.get("ADMIN_USER", "admin")).strip()
 ADMIN_PASSWORD_HASH = os.environ.get("ADMIN_PASSWORD_HASH")
 if not ADMIN_PASSWORD_HASH:
     ADMIN_PASSWORD_HASH = generate_password_hash(os.environ.get("ADMIN_PASSWORD", "ChangeMe123!"))
