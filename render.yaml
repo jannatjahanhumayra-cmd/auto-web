@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: autopilot-browser
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt && playwright install chromium
+    startCommand: gunicorn app:app --workers 1 --threads 8 --timeout 120
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_USER
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DATABASE_PATH
+        value: /var/data/autopilot.db
+    disk:
+      name: autopilot-data
+      mountPath: /var/data
+      sizeGB: 1
